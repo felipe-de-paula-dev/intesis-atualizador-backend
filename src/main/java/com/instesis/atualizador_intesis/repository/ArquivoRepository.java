@@ -12,8 +12,11 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Repository
 public interface ArquivoRepository extends JpaRepository<Arquivo, Integer>, JpaSpecificationExecutor<Arquivo> {
+    @Query("SELECT aa.arquivo FROM AtualizacaoArquivo aa WHERE aa.atualizacao.id = :idAtualizacao")
+    List<Arquivo> findAllByIdAtualizacao(@Param("idAtualizacao") Integer idAtualizacao);
 }

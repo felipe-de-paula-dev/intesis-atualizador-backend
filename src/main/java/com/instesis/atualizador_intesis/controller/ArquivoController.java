@@ -3,10 +3,7 @@ package com.instesis.atualizador_intesis.controller;
 import com.instesis.atualizador_intesis.domain.Arquivo;
 import com.instesis.atualizador_intesis.repository.ArquivoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,6 +18,11 @@ public class ArquivoController {
     @GetMapping("/listar")
     public List<Arquivo> findall(){
         return arquivo.findAll();
+    }
+
+    @GetMapping("/listar/{idAtualizacao}")
+    public List<Arquivo> findall(@PathVariable Integer idAtualizacao){
+        return arquivo.findAllByIdAtualizacao(idAtualizacao);
     }
 
 

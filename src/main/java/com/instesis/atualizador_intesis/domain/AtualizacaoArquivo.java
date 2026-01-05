@@ -1,7 +1,10 @@
 package com.instesis.atualizador_intesis.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
+
+import java.util.List;
 
 @Entity
 @Data
@@ -14,6 +17,7 @@ public class AtualizacaoArquivo {
 
     @ManyToOne
     @JoinColumn(name = "id_atualizacao")
+    @JsonBackReference
     private Atualizacao atualizacao;
 
     @ManyToOne
